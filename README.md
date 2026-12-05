@@ -19,7 +19,7 @@ O Impulso conecta alunos e recrutadores durante uma feira de carreiras, substitu
 | Juliana Andrade Buono | 845309 | RE.01, OF.04 _(TODO)_ |
 | Vitória da Silva Costa | 846735 | AL.06, AL.07 _(TODO)_ |
 | Letícia Viggiani Moura | 846977 | U.02, U.04 _(TODO)_ |
-| Lisiane de Oliveira Ferreira | 846974 | AL.02, **RE.02** |
+| Lisiane de Oliveira Ferreira | 846974 | **RE.02** |
 
 > Cada integrante implementa **uma** user story na Sprint 4. Apague a(s) que não foram escolhidas.
 
