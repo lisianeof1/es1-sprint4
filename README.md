@@ -7,8 +7,7 @@ O Impulso conecta alunos e recrutadores durante uma feira de carreiras, substitu
 
 | Item | Link |
 |---|---|
-| Diagramas (Google Docs) | _TODO: colar link público_ |
-| Apresentação dos diagramas | _TODO: colar link público_ |
+| Diagramas (Google Docs) | [Link público](https://docs.google.com/document/d/1F_XolFTo7tTZMTzsLYPbFUIZTOg6bLwwxOvYo0J1aHU/edit?usp=sharing) |
 
 ## Equipe
 
