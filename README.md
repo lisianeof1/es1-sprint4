@@ -16,7 +16,7 @@ O Impulso conecta alunos e recrutadores durante uma feira de carreiras, substitu
 | Gustavo Bortoleto da Silva | 845575 | OF.03, OF.06 _(TODO)_ |
 | Nathalia Cristina Cadeu | 831427 | AL.01, AL.04 _(TODO)_ |
 | Juliana Andrade Buono | 845309 | RE.01, OF.04 _(TODO)_ |
-| Vitória da Silva Costa | 846735 | AL.06, AL.07 _(TODO)_ |
+| Vitória da Silva Costa | 846735 | AL.06 |
 | Letícia Viggiani Moura | 846977 | U.02, U.04 _(TODO)_ |
 | Lisiane de Oliveira Ferreira | 846974 | **RE.02** |
 
