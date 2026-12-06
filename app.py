@@ -5,6 +5,9 @@ from view.rotas_re02 import bp as bp_re02
 # from view.rotas_xxx import bp as bp_xxx     # <- integrantes: importem o blueprint da sua user story
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("IMPULSO_SECRET", "troque-esta-chave-em-producao")   # assina o cookie de sessão
+
+app.register_blueprint(bp_login)
 app.register_blueprint(bp_re02)
 # app.register_blueprint(bp_xxx)              # <- e registrem aqui
 
