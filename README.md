@@ -13,11 +13,11 @@ O Impulso conecta alunos e recrutadores durante uma feira de carreiras, substitu
 
 | Integrante | RA | User stories |
 |---|---|---|
-| Gustavo Bortoleto da Silva | 845575 | OF.03, OF.06 _(TODO)_ |
-| Nathalia Cristina Cadeu | 831427 | **AL.04** |
-| Juliana Andrade Buono | 845309 | RE.01, OF.04 _(TODO)_ |
+| Gustavo Bortoleto da Silva | 845575 | OF.03 |
+| Juliana Andrade Buono | 845309 | RE.01 |
+| Nathalia Cristina Cadeu | 831427 | AL.04 |
 | Vitória da Silva Costa | 846735 | AL.06 |
-| Letícia Viggiani Moura | 846977 | U.02, U.04 _(TODO)_ |
+| Letícia Viggiani Moura | 846977 | U.02 |
 | Lisiane de Oliveira Ferreira | 846974 | **RE.02** |
 
 > Cada integrante implementa **uma** user story na Sprint 4. Apague a(s) que não foram escolhidas.
