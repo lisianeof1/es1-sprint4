@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}Agendar bate-papo · Impulso{% endblock %}
+{% block conteudo %}
+{% set dias = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'] %}
+<header class="topo">
+  <h1>Agendar bate-papo · {{ tela.nomeEmpresa }}</h1>
+  <a href="{{ url_for('estandes', idAluno=tela.alunoLogado.id) }}">Voltar aos estandes</a>
+</header>
+
+{% if tela.mensagem %}
+<p class="aviso {% if tela.sucesso %}ok{% endif %}" role="status">{{ tela.mensagem }}</p>
+{% endif %}
+
+{% if tela.horarios %}
+<section class="painel">
+  <form method="post" class="interesse"
+        action="{{ url_for('al06.confirmar', idAluno=tela.alunoLogado.id, idEstande=tela.idEstande) }}">
+    <fieldset>
+      <legend><strong>Escolha um horário disponível</strong></legend>
+      {% for h in tela.horarios %}
+      <label>
+        <input type="radio" name="idHorario" value="{{ h.id }}" required>
+        {{ dias[h.dataHoraInicio.weekday()] }}, {{ h.dataHoraInicio.strftime('%d/%m') }} às {{ h.dataHoraInicio.strftime('%H:%M') }}
+        <span class="suave">({{ h.duracaoMin }} min)</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <p class="suave">O pedido entra na fila da empresa como "Pendente". O horário só é reservado quando o representante aceitar.</p>
+    <button class="botao on" type="submit">Confirmar solicitação</button>
+  </form>
+</section>
+{% elif tela.sucesso %}
+<section class="painel centro">
+  <h2>Pedido registrado</h2>
+  <p>Status: <strong>Pendente</strong>. Você será avisado quando o representante aceitar, recusar ou reagendar.</p>
+  <p>A {{ tela.nomeEmpresa }} também entrou nos seus contatos.</p>
+  <a class="botao" href="{{ url_for('estandes', idAluno=tela.alunoLogado.id) }}">Ver outros estandes</a>
+</section>
+{% else %}
+<section class="painel centro">
+  <ul class="escolhas">
+    <li><a class="botao" href="{{ url_for('al06.acessar', idAluno=tela.alunoLogado.id, idEstande=tela.idEstande) }}">Ver horários de novo</a></li>
+    <li><a class="botao" href="{{ url_for('estandes', idAluno=tela.alunoLogado.id) }}">Voltar aos estandes</a></li>
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
