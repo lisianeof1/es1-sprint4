@@ -7,8 +7,6 @@ Responsável: Juliana Andrade Buono (RA 845309)
 
 ## Arquitetura (MVC)
 
-Mesmo padrão da OF.03 (`OF03-criar-feira`): um arquivo por classe do diagrama de classes de projeto.
-
 ```
 impulso/
 ├── main.py                                # ponto de entrada (monta as dependências)
@@ -29,7 +27,7 @@ tests/
 ### Como comparar com os diagramas
 
 - Os métodos usam `snake_case` no Python e `camelCase` no diagrama
-  (`validar_cnpj()` ↔ `validarCNPJ()`), como na OF.03.
+  (`validar_cnpj()` ↔ `validarCNPJ()`).
 - Cada atributo traz o nome do diagrama em comentário (`# - razaoSocial : String`).
 - Cada chamada traz o número da mensagem do diagrama de sequência (`# 2.1.6`).
 
