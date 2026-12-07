@@ -1,296 +1,163 @@
-# Impulso — Feira de carreiras virtual
+# Impulso — Feira de carreiras virtual (sistema integrado)
 
 Protótipo da **Sprint 4** de Engenharia de Software 1 (UFSCar, Prof. André Takeshi Endo) — **Grupo 3**.
+As seis user stories da sprint rodam juntas num único sistema web, com banco compartilhado e login,
+para serem testadas em sala.
 
-O Impulso é um ambiente virtual que conecta alunos e recrutadores durante uma semana de feira de carreiras, substituindo a troca de currículos físicos por um "match" digital:
-
-- **Estandes virtuais** com vídeo institucional, materiais e vagas em aberto.
-- **Matchmaking com agenda**: o aluno recebe sugestões de empresas e solicita bate-papos; o recrutador aceita, recusa ou reagenda.
-- **Perfil inteligente do aluno**: além do currículo, badges de habilidades e projetos de destaque.
-- **Feedback e analytics**: relatórios de engajamento para o organizador.
-
-Públicos: **alunos**, **representantes de empresas (recrutadores)** e **organizador** da feira.
-
-## Links
-
-| Item | Link |
-|---|---|
-| Diagramas (Google Docs) | [Link público](https://docs.google.com/document/d/1F_XolFTo7tTZMTzsLYPbFUIZTOg6bLwwxOvYo0J1aHU/edit?usp=sharing) |
-
-## Equipe e user stories
-
-Cada integrante implementou **uma** user story (definida na Sprint 3), numa pasta própria dentro de `stories/`.
-
-| User story | Responsável | RA | Pasta | 
+| Integrante | RA | User story | Pasta |
 |---|---|---|---|
-| **OF.03** — Criar a feira | Gustavo Bortoleto da Silva | 845575 | `stories/of03_criar_feira/` | 
-| **RE.01** — Cadastrar empresa | Juliana Andrade Buono | 845309 | `stories/re01_cadastrar_empresa/` | 
-| **AL.04** — Enviar currículo | Nathalia Cristina Cadeu | 831427 | `stories/al04_enviar_curriculo/` | 
-| **AL.06** — Agendar bate-papo | Vitória da Silva Costa | 846735 | `stories/al06_agendar_bate_papo/` | 
-| **U.02** — Login do usuário | Letícia Viggiani Moura | 846977 | `stories/u02_login/` | 
-| **RE.02** — Visualizar currículos e perfis | Lisiane de Oliveira Ferreira | 846974 | `stories/re02_visualizar_curriculos/` | 
+| Letícia Viggiani Moura | 846977 | U.02 — Login | `user_stories/U02_login/` |
+| Gustavo Bortoleto da Silva | 845575 | OF.03 — Criar feira | `user_stories/OF03_criar_feira/` |
+| Juliana Andrade Buono | 845309 | RE.01 — Cadastrar empresa | `user_stories/RE01_cadastrar_empresa/` |
+| Nathalia Cristina Cadeu | 831427 | AL.04 — Enviar currículo | `user_stories/AL04_enviar_curriculo/` |
+| Vitória da Silva Costa | 846735 | AL.06 — Agendar bate-papo | `user_stories/AL06_agendar_bate_papo/` |
+| Lisiane de Oliveira Ferreira | 846974 | RE.02 — Visualizar currículos e perfis | `user_stories/RE02_visualizar_curriculos/` |
 
-## Stack
+## Como rodar
 
-| Camada | Tecnologia |
-|---|---|
-| Linguagem | Python 3.10+ |
-| Web | Flask 3 (templates Jinja2, HTML/CSS) |
-| Persistência | SQLite (módulo `sqlite3` da biblioteca padrão, sem ORM) |
-| Testes | `unittest` (biblioteca padrão) |
-| Arquitetura | MVC, com DAOs e serviços no Model |
-
-Todas as user stories usam **a mesma stack**, o mesmo banco e a mesma identidade visual.
-
-## Como instalar e executar
-
-Pré-requisitos: [Python 3.10+](https://www.python.org/downloads/) e [Git](https://git-scm.com/downloads).
+Requisitos: Python 3.9 ou mais novo.
 
 ```bash
-# 1. Clonar o repositório
-git clone <URL_DO_REPOSITORIO>
-cd <PASTA_DO_REPOSITORIO>
-
-# 2. Criar e ativar o ambiente virtual
-python -m venv .venv
-source .venv/bin/activate          # Mac/Linux
-.venv\Scripts\Activate.ps1         # Windows (PowerShell)
-
-# 3. Instalar as dependências
 pip install -r requirements.txt
-
-# 4. Executar
-python app.py
+python resetar_banco.py      # cria o banco com os dados de exemplo (use antes de apresentar)
+python app.py                # abra http://127.0.0.1:5000
 ```
 
-Abra **http://127.0.0.1:5000** no navegador. Para parar o servidor, use `Ctrl+C`.
+Front-end em HTML, CSS e JavaScript puro; back-end em Python (Flask) com SQLite.
 
-- O banco `impulso.db` é criado **automaticamente** na primeira execução, com as tabelas e os dados de exemplo de todas as user stories.
-- Para **recriar o banco do zero** (por exemplo, depois de mudar um `schema.sql` ou `seed.sql`), pare o servidor, apague o arquivo `impulso.db` e rode `python app.py` de novo.
-- No Windows, se o PowerShell bloquear a ativação do ambiente virtual, rode uma vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+## Estrutura
 
-### Testes automatizados
+```
+app.py                      monta o sistema (banco, templates, rotas de cada US)
+resetar_banco.py            volta o banco ao estado inicial
+nucleo/                     infraestrutura compartilhada (não é US)
+  schema.sql                banco único, compatível com o SQL de todas as US
+  seed.py                   dados de exemplo (feira sempre "Em andamento", horários sempre no futuro)
+  carregador.py             importa o código de cada US sem alterá-lo
+  web.py                    usuário logado, controle de acesso, menu por perfil, pré-condições
+frontend/                   base.html, CSS e JS compartilhados
+user_stories/<US>/
+  README.md                 mapa das classes (View / Controller / Model) daquela US
+  codigo/                   código da US como foi entregue (igual ao repositório)
+  integracao/               o que liga a US ao sistema: rotas, View web, DAOs em SQLite, templates
+apoio/                      versões mínimas de AL.01, OF.01 e horários, necessárias para testar as US
+testes/                     testes automáticos do sistema integrado
+```
 
-Na raiz do repositório, com o ambiente virtual ativo:
+**Para achar uma US:** abra `user_stories/<US>/README.md`. O código que segue os diagramas está em
+`codigo/`; em `integracao/` fica só a ligação com a web e o banco.
+
+### Como o código das US foi preservado
+
+- Nenhum arquivo de `codigo/` foi alterado, exceto dois defeitos de empacotamento da OF.03 (abaixo).
+- **U.02, AL.06 e RE.02** já eram web: as rotas, Views, Controllers e templates delas são usados como estão.
+- **OF.03 e RE.01** tinham View de console: `integracao/tela_web.py` é uma subclasse da View original com
+  os mesmos métodos do diagrama, trocando `input()`/`print()` por formulário e página. Os DAOs em memória
+  foram substituídos por subclasses com a **mesma interface** gravando no SQLite (as duas US já marcavam
+  isso como pendência).
+- **AL.04**: `CurriculoView`, `CurriculoController` e os DAOs são usados como estão (a View já aceitava
+  um destino para as mensagens).
+- Cada US usava nomes iguais de pacote (`model`, `controller`...). O `nucleo/carregador.py` importa cada
+  uma isoladamente, então nenhum import precisou mudar.
+- O `nucleo/schema.sql` junta os schemas. Onde duas US chamam a mesma coluna por nomes diferentes
+  (AL.04 grava `curriculo.aluno_id`, RE.02 lê `curriculo.id_aluno`), a segunda é uma coluna gerada que
+  espelha a primeira. Por isso o SQL de cada US funciona sem mudança.
+
+**Correções na OF.03** (ela não rodava como foi entregue): `model/status_feira.py` continha a classe
+`DadosNovaFeira` em vez do enum `StatusFeira` (substituído pela versão correta que já estava no RE.01);
+e `registro_operação.py` / `registro_operação_dao.py` tinham acento no nome do arquivo, enquanto o import
+é `registro_operacao` (renomeados).
+
+## Contas de teste
+
+Na tela de login há botões que preenchem estas contas.
+
+| Perfil | E-mail | Senha | Observação |
+|---|---|---|---|
+| Aluna | ana@aluno.com (CPF 111.111.111-11) | aluno123 | ainda não enviou currículo para ninguém |
+| Aluno | bruno@aluno.com | aluno123 | já enviou currículo para a TechNova |
+| Representante | marina@technova.com | empresa123 | TechNova (aprovada, 4 currículos recebidos) |
+| Representante | paulo@mecanica.com | empresa123 | Mecânica Brasil (aprovada, nenhum currículo) |
+| Representante | rafaela@empresa.com | empresa123 | **sem empresa**: use para o RE.01 |
+| Organização | organizacao@impulso.com | feira123 | |
+
+Também existem: Carla, Diego e Eduarda (alunos, `@aluno.com`, aluno123); DataLab (aprovada, sem
+horários); Verde Energia (cadastro **pendente**).
+
+## Roteiro de teste em sala
+
+Rode `python resetar_banco.py` antes. Cada bloco pode ser feito separadamente; o último junta tudo.
+
+### U.02 — Login
+1. Entre com `ana@aluno.com` / `aluno123` → painel “Olá, Ana Souza”, perfil ALUNO, menu do aluno.
+2. Saia e entre com o CPF `666.666.666-66` / `empresa123` → login da Marina (aceita CPF com máscara).
+3. Senha errada → “E-mail/CPF ou senha incorretos.” (mesma mensagem para usuário inexistente).
+4. Campos vazios → “Preencha o e-mail ou CPF e a senha.”
+5. Logado como aluno, abra `/organizador/feiras/` → “Acesso negado” (cada perfil só vê as suas telas).
+
+### OF.03 — Criar feira (organizacao@impulso.com)
+1. Menu **OF.03 Criar feira**. Os botões “Preencher período” ajudam a montar os casos.
+2. “em andamento” + nome → “Feira criada com sucesso”; aparece na tabela com status **Em andamento**.
+3. Repita com “agendada” e “encerrada” → status **Agendada** / **Encerrada** (RN-2).
+4. “término antes do início” → “A data de término deve ser posterior à de início” (RN-1); nada é salvo.
+5. Nome vazio → “O nome da feira é obrigatório.”
+
+### RE.01 — Cadastrar empresa (rafaela@empresa.com)
+1. Menu **RE.01**. O seletor só lista feiras **Agendada** ou **Em andamento** (RN-2).
+2. Envie com campos vazios e CNPJ `11.111.111/1111-11` → lista de erros, nada salvo.
+3. E-mail do representante `marina@technova.com` → “O e-mail do representante já está cadastrado.”
+4. Preencha tudo com CNPJ **`12.345.678/0001-95`**, feira “Feira de Carreiras UFSCar” e uma vaga com
+   habilidades `Python, SQL, Flask, Git` → “Cadastro enviado. Pendente de aprovação”.
+
+### Apoio — aprovar o estande (organizacao@impulso.com)
+Menu **OF.01 Aprovar cadastros** → aprove a empresa do passo anterior. A Verde Energia pode ser
+rejeitada para mostrar o motivo obrigatório.
+
+### AL.04 — Enviar currículo (ana@aluno.com)
+1. Menu **Estandes da feira** → TechNova → **Enviar currículo**.
+2. Envie um `.docx` ou um PDF maior que 5 MB → “Envie um PDF válido” (RN-1).
+3. Envie um PDF → “Currículo enviado com sucesso”; abaixo aparece o arquivo e a data (RN-2).
+4. Envie outro PDF → “Você já enviou. Deseja substituir?” → **Manter o anterior** → “Envio cancelado”.
+   Envie de novo → **Substituir** → “Currículo substituído com sucesso” (RN-4).
+5. Abra `/aluno/1/estande/4/curriculo/` (Verde Energia, pendente) e envie → “Essa empresa não consegue
+   receber currículos” (PC-4).
+
+### AL.06 — Agendar bate-papo (bruno@aluno.com)
+1. **Estandes da feira** → TechNova → **Agendar bate-papo**: aparecem só os horários livres
+   (o das 14h já está reservado).
+2. Escolha um horário e confirme → “Solicitação de bate-papo enviada com sucesso”, status Pendente
+   (RN-2). A TechNova já era contato do Bruno (currículo) e não é duplicada (RN-6).
+3. DataLab → “Não há horários disponíveis no momento”.
+
+### RE.02 — Currículos e perfis (marina@technova.com)
+1. Menu **RE.02**: candidatos ordenados por compatibilidade com as vagas (RN-3). Se a Ana enviou
+   currículo na AL.04, ela aparece no topo.
+2. Clique num candidato → **Ver perfil** (habilidades, interesses, badges, projetos) e **Ver currículo**.
+3. **Demonstrar interesse** → “Reunião solicitada para …” (RN-4).
+4. Entre como `paulo@mecanica.com` → “Nenhum currículo recebido”.
+
+### Fluxo completo (todas juntas)
+OF.03 cria uma feira em andamento → Rafaela cadastra a empresa nela (RE.01) → organização aprova →
+Rafaela abre um horário em **Horários de bate-papo** → Ana vê o estande, envia currículo (AL.04) e pede
+bate-papo (AL.06) → Rafaela vê a Ana em **RE.02** com 100% de compatibilidade.
+
+### Pré-condição “feira em andamento”
+Crie na OF.03 uma feira “agendada”, cadastre uma empresa nela pelo RE.01 e aprove: os alunos não a veem
+nos estandes, e AL.04, AL.06 e RE.02 mostram “Feira fora do período”.
+
+## Testes automáticos
 
 ```bash
-python -m unittest discover -s stories -p "test_*.py" -t .
+python -m unittest discover -s testes -v
 ```
+20 testes cobrem as seis US pela interface web, as pré-condições e o fluxo completo (usam um banco
+temporário). Os testes originais de RE.01, AL.04 e AL.06 continuam passando dentro de cada `codigo/`
+(comandos nos README de cada US). Os de RE.02 e U.02 já não rodavam no repositório: importam um `app.py`
+que não existe nas pastas deles, e os da U.02 usam contas que não estão no seed dela.
 
-Cada user story tem seus testes em `stories/<story>/tests/`. Os testes usam um banco temporário e não alteram o `impulso.db`.
+## Limites do protótipo
 
-## Estrutura do repositório
-
-```
-raiz/
-├── app.py                        # GERAL: cria o Flask, registra os blueprints de todas as stories
-├── requirements.txt              # GERAL: dependências
-├── core/
-│   └── db.py                     # GERAL: acesso ao SQLite e criação do banco
-├── templates/
-│   └── base.html                 # GERAL: topo/rodapé de todas as páginas
-├── static/
-│   └── style.css                 # GERAL: visual compartilhado
-└── stories/
-    ├── of03_criar_feira/
-    ├── re01_cadastrar_empresa/
-    ├── al04_enviar_curriculo/
-    ├── al06_agendar_bate_papo/
-    ├── u02_login/
-    └── re02_visualizar_curriculos/
-        ├── model/                # entidades, DAOs e serviços
-        ├── controller/           # controllers
-        ├── view/                 # classes boundary (telas) e rotas Flask
-        ├── templates/            # páginas HTML desta story
-        ├── tests/                # testes desta story
-        ├── schema.sql            # tabelas usadas por esta story
-        └── seed.sql              # dados de exemplo desta story
-```
-
-### Arquitetura MVC
-
-O fluxo de uma requisição é sempre:
-
-```
-Navegador → rota Flask → View (boundary) → Controller → Serviço / DAO (Model) → SQLite
-                              ▲                                   │
-                              └──────────── dados exibidos ◄──────┘
-```
-
-| Camada | Pasta | Responsabilidade |
-|---|---|---|
-| **View** | `view/` + `templates/` | Mostra os dados e recebe as ações do usuário. Não acessa o banco. |
-| **Controller** | `controller/` | Recebe as solicitações da View e delega ao Model. |
-| **Model** | `model/` | Regras de negócio (serviços/entidades) e acesso ao banco (DAOs). |
-
-### Convenções do grupo
-
-- **Os nomes de classes seguem os diagramas de classe de projeto** de cada story. Métodos e atributos também; se algum nome for adaptado ao Python (ex.: `snake_case`), o equivalente do diagrama fica em comentário.
-- **Cada story só mexe na própria pasta.** Os arquivos `GERAL` (`app.py`, `core/db.py`, `templates/base.html`, `static/style.css`, `requirements.txt`) são compartilhados: avise o grupo antes de alterá-los.
-- **Importações** usam o caminho completo a partir da raiz, por exemplo `from core.db import consultar` e `from stories.re02_visualizar_curriculos.model.candidato_dao import CandidatoDAO`.
-- **Toda pasta com código Python** (`stories/`, cada story, `model/`, `controller/`, `view/`, `tests/`) precisa de um arquivo `__init__.py` (pode ficar vazio).
-- **Templates**: o nome do arquivo começa com o ID da story (ex.: `re02_candidatos.html`), para não haver conflito entre stories. Todos estendem `base.html`.
-- **O `app.py` precisa ter a rota `home`** (função `home`), porque `base.html` e as telas usam `url_for('home')`.
-- **Cada story registra o seu blueprint no `app.py`**, com o `url_prefix` indicado na tabela de rotas abaixo.
-
-## Banco de dados (SQLite)
-
-- `core/db.py` oferece `conectar()`, `consultar(sql, params)` e `executar(sql, params)`; os DAOs usam essas funções.
-- Ao iniciar, o sistema executa o `schema.sql` de **cada** story e, se o banco for novo, o `seed.sql` de cada uma.
-- **Regras para evitar conflito entre stories:**
-  - tabelas usadas por mais de uma story (`empresa`, `aluno`, ...) devem ter **exatamente a mesma definição** em todos os `schema.sql`;
-  - todo `schema.sql` usa `CREATE TABLE IF NOT EXISTS`;
-  - todo `seed.sql` usa `INSERT OR IGNORE INTO`, e os dados compartilhados (mesmos IDs e nomes de empresas e alunos) devem ser iguais entre as stories.
-- O arquivo `impulso.db` **não vai para o Git** (está no `.gitignore`).
-
-## Rotas por user story
-
-| Story | Rota | O que faz |
-|---|---|---|
-| RE.02 | `/representante/<idRepresentante>/candidatos/` | Lista de candidatos ordenada por compatibilidade |
-| RE.02 | `/representante/<idRepresentante>/candidatos/<idAluno>` | Seleciona um candidato (`?ver=perfil` ou `?ver=curriculo`) |
-| RE.02 | `POST /representante/<idRepresentante>/candidatos/<idAluno>/interesse` | Registra o interesse (reunião ou contato) |
-| U.02 | `/login/` | Tela de login |
-| U.02 | `/login/painel` | Painel do usuário autenticado |
-| AL.06 | `/aluno/<idAluno>/estande/<idEstande>/agendar/` | Horários de bate-papo do estande |
-| OF.03 | _TODO_ | _TODO_ |
-| RE.01 | _TODO_ | _TODO_ |
-| AL.04 | _TODO_ | _TODO_ |
-
----
-
-## Detalhe de cada user story
-
-### RE.02 — Visualizar currículos e perfis
-
-> "Como representante, quero visualizar os currículos recebidos e os perfis sugeridos, para identificar candidatos compatíveis com as vagas oferecidas"
-
-**Responsável:** Lisiane de Oliveira Ferreira · **Pasta:** `stories/re02_visualizar_curriculos/`
-
-**Como testar a demo**
-
-1. Com o sistema rodando, abra **http://127.0.0.1:5000/representante/1/candidatos/** (representante **Marina Alves**, da empresa **TechNova**). A lista aparece ordenada pela compatibilidade com as vagas da empresa:
-
-   | Candidato | Compatibilidade |
-   |---|---|
-   | Ana Souza | 67% |
-   | Carla Mendes | 50% |
-   | Bruno Lima | 33% |
-   | Eduarda Nunes | 17% |
-   | Diego Rocha | 0% |
-
-2. Clique em um candidato e depois em **Ver perfil** (habilidades, áreas de interesse, badges e projetos) ou **Ver currículo** (arquivo e data de envio). **Voltar à lista** retorna à lista completa.
-3. Em **Demonstrar interesse**, escolha **Marcar reunião** ou **Entrar em contato** e clique em **Enviar interesse**. Aparece a confirmação e o interesse é gravado na tabela `interesse`.
-4. Abra **http://127.0.0.1:5000/representante/2/candidatos/** (representante **Paulo Reis**, da **Mecânica Brasil**, que não recebeu currículos): aparece "Nenhum currículo recebido".
-
-Esses quatro passos cobrem todos os caminhos do diagrama de sequência: lista, escolha entre perfil e currículo, interesse opcional e lista vazia.
-
-**Mapeamento diagrama → código**
-
-| Diagrama de classes | Código |
-|---|---|
-| `TelaCandidatos` «boundary» | `view/tela_candidatos.py` (rotas em `view/rotas_re02.py`; página em `templates/re02_candidatos.html`) |
-| `CandidatosController` «controller» | `controller/candidatos_controller.py` |
-| `ServicoCandidatos` «service» | `model/servico_candidatos.py` |
-| `CandidatoDAO` «DAO» | `model/candidato_dao.py` |
-| `Candidato`, `Vaga` «entity» | `model/entidades.py` |
-
-| Diagrama de sequência | Código |
-|---|---|
-| `acessarCandidatos(idRepresentante)` | `TelaCandidatos.acessarCandidatos` → `CandidatosController.carregarCandidatos` → `ServicoCandidatos.listarCandidatos` |
-| `listarCandidatosPorEmpresa`, `listarVagasPorEmpresa` | `CandidatoDAO` (consultas SQL) |
-| `ordenaPorCompatibilidade(candidatos, vagas)` | `ServicoCandidatos.ordenaPorCompatibilidade` |
-| `alt [Existem candidatos / Não existem candidatos]` | `TelaCandidatos.exibirCandidatos` / `exibirSemCandidatos` |
-| `selecionarCandidato(idAluno)` → `consultarCandidato` → `buscarCandidato` | `TelaCandidatos.selecionarCandidato` → `Controller.consultarCandidato` → `Servico.consultarCandidato` → `CandidatoDAO.buscarCandidato` |
-| `alt [Ver perfil / Ver currículo]` | `TelaCandidatos.exibirPerfil` / `exibirCurriculo` |
-| `opt [Demonstrar interesse]` | `TelaCandidatos.solicitarInteresse` → `Controller.registrarInteresse` → `Servico.registrarInteresse` → `CandidatoDAO.salvarInteresse` → `exibirConfirmacao` |
-
-**Decisões de implementação**
-
-- **Compatibilidade:** percentual dos requisitos das vagas da empresa que aparecem nas habilidades, nas áreas de interesse ou no curso do candidato (sem diferenciar maiúsculas de minúsculas). Fica no atributo derivado `Candidato.compatibilidade`, que não é gravado no banco. Empates são ordenados pelo nome.
-- **Tipos de interesse:** `REUNIAO` ("Marcar reunião") e `CONTATO` ("Entrar em contato"), conforme o DSS.
-- **Candidatos de uma empresa:** são os alunos que têm currículo enviado para a empresa do representante. Um representante não acessa candidatos de outra empresa (retorna 404).
-- **Currículo:** o arquivo PDF é simulado (nome e data de envio); o envio real é a AL.04.
-- **Interesse repetido:** o mesmo tipo de interesse para o mesmo aluno não é gravado duas vezes.
-
-**Testes:** `stories/re02_visualizar_curriculos/tests/test_re02.py` (ordenação, lista, lista vazia, perfil, currículo, acesso indevido e registro de interesse).
-
----
-
-### OF.03 — Criar a feira
-
-> "Como organizador, quero criar a feira definindo suas datas e horários de início e término, para estabelecer o evento no sistema"
-
-**Responsável:** Gustavo Bortoleto da Silva · **Pasta:** `stories/of03_criar_feira/`
-
-_TODO (Gustavo): preencher "Como testar a demo", "Mapeamento diagrama → código" e "Decisões de implementação", usando como modelo o bloco da RE.02._
-
----
-
-### RE.01 — Cadastrar empresa
-
-> "Como representante, quero cadastrar minha empresa em um estande virtual, para participar da feira"
-
-**Responsável:** Juliana Andrade Buono · **Pasta:** `stories/re01_cadastrar_empresa/`
-
-_TODO (Juliana): preencher "Como testar a demo", "Mapeamento diagrama → código" e "Decisões de implementação", usando como modelo o bloco da RE.02._
-
----
-
-### AL.04 — Enviar currículo
-
-> "Como aluno, quero enviar meu currículo, para que o recrutador o receba sem cópia física"
-
-**Responsável:** Nathalia Cristina Cadeu · **Pasta:** `stories/al04_enviar_curriculo/`
-
-_TODO (Nathalia): preencher "Como testar a demo", "Mapeamento diagrama → código" e "Decisões de implementação", usando como modelo o bloco da RE.02._
-
----
-
-### AL.06 — Agendar bate-papo
-
-> "Como aluno, quero agendar um bate-papo com uma empresa, para evitar filas"
-
-**Responsável:** Vitória da Silva Costa · **Pasta:** `stories/al06_agendar_bate_papo/`
-
-_TODO (Vitória): preencher "Como testar a demo", "Mapeamento diagrama → código" e "Decisões de implementação", usando como modelo o bloco da RE.02._
-
----
-
-### U.02 — Login do usuário
-
-> "Como usuário, quero fazer login para acessar a plataforma com segurança"
-
-**Responsável:** Letícia Viggiani Moura · **Pasta:** `stories/u02_login/`
-
-_TODO (Letícia): preencher "Como testar a demo" (inclua os e-mails e senhas de teste do `seed.sql`), "Mapeamento diagrama → código" e "Decisões de implementação", usando como modelo o bloco da RE.02._
-
----
-
-## Fluxo de trabalho no Git
-
-A contribuição de cada integrante é avaliada pelo histórico do GitHub, então:
-
-1. **Configure seu nome e e-mail no Git com o mesmo e-mail da sua conta do GitHub.** Sem isso, os commits não aparecem como seus:
-   ```bash
-   git config --global user.name "Seu Nome"
-   git config --global user.email "email-da-sua-conta-github@exemplo.com"
-   ```
-   Para conferir: `git log -3 --format="%an <%ae>"`.
-2. **Antes de começar a mexer**, atualize sua cópia: `git pull --rebase origin main`.
-3. **Faça commits pequenos e frequentes**, com mensagem que começa pelo ID da story:
-   ```bash
-   git add stories/re02_visualizar_curriculos
-   git commit -m "RE.02: ordena candidatos por compatibilidade"
-   git push origin main
-   ```
-4. **Cada pessoa commita a própria parte** (código, testes, `schema.sql`/`seed.sql` e o bloco da sua story neste README).
-5. Se o `git push` for rejeitado, alguém enviou algo antes: rode `git pull --rebase origin main` e envie de novo.
-6. **Não envie** `.venv/`, `impulso.db`, `__pycache__/` nem arquivos de configuração do editor (já estão no `.gitignore`).
-7. Em caso de conflito de merge, resolva com calma (o VS Code mostra *Accept Current / Incoming / Both*) e confirme com o dono do arquivo. Nunca use `git push --force` na `main`.
-
-## Limitações do protótipo
-
-- Nesta Sprint, os fluxos entre stories usam **dados de exemplo e login simulado** (por exemplo, a RE.02 escolhe o representante pela URL); a integração completa com a U.02 (sessão) fica para a próxima etapa.
-- Os arquivos de currículo (PDF) são simulados.
-- O sistema roda apenas localmente (servidor de desenvolvimento do Flask); não há implantação em produção.
+- AL.01, OF.01 e os horários de bate-papo são versões mínimas, só para viabilizar o teste (`apoio/README.md`).
+- Responder pedidos (RE.04) não faz parte da sprint: os pedidos da AL.06 ficam “Pendente”.
+- Notificações por e-mail não são enviadas.
+- Os arquivos enviados ficam em `dados/uploads/`; o banco em `dados/impulso.db`.
