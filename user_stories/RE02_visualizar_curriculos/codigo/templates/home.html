@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="painel centro">
+  <h1>Quem está usando o sistema?</h1>
+  <p>O login real é outra user story (U.02). Aqui, escolha um representante para testar a tela de candidatos.</p>
+  <ul class="escolhas">
+    {% for id, nome, empresa in representantes %}
+    <li><a class="botao" href="{{ url_for('re02.acessar', idRepresentante=id) }}">{{ nome }} · {{ empresa }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
