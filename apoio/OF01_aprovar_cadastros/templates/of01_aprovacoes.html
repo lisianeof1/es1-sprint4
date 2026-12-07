@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Aprovar cadastros · Impulso{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <h1><span class="tag apoio">OF.01</span> Aprovar cadastros de empresas</h1>
+</header>
+{% if mensagem %}<p class="aviso {{ 'erro' if 'motivo' in mensagem else 'ok' }}" role="status">{{ mensagem }}</p>{% endif %}
+
+{% for s in pendentes %}
+<article class="painel secao">
+  <div class="bloco-topo"><h2>{{ s.nome }}</h2><span class="status pendente">Pendente de aprovação</span></div>
+  <div class="campos">
+    <div><strong>Razão social</strong><br>{{ s.razao_social }}</div>
+    <div><strong>CNPJ</strong><br>{{ s.cnpj }}</div>
+    <div><strong>Área</strong><br>{{ s.area_atuacao }}</div>
+    <div><strong>Feira</strong><br>{{ s.feira }}</div>
+    <div><strong>Contato</strong><br>{{ s.email }} · {{ s.telefone }}</div>
+    <div><strong>Representante</strong><br>{{ s.rep_nome }} ({{ s.rep_cargo }}) · {{ s.rep_email }}</div>
+  </div>
+  <p>{{ s.descricao }}</p>
+  <p><strong>Vagas:</strong> {% for v in s.vagas %}{{ v.titulo }} ({{ v.requisitos }}){{ '; ' if not loop.last }}{% else %}nenhuma{% endfor %}</p>
+  <p><strong>Materiais:</strong> {% for m in s.materiais %}{{ m.nome }}{{ ', ' if not loop.last }}{% else %}nenhum{% endfor %}</p>
+  <form method="post" action="{{ url_for('aprovacao.decidir', idEstande=s.id_estande) }}" class="formulario decisao" data-confirmar>
+    <label class="campo">Motivo (obrigatório para rejeitar) <textarea name="motivo"></textarea></label>
+    <div class="acoes">
+      <button class="botao on" name="acao" value="aprovar" type="submit" data-confirmar="Aprovar e publicar o estande de {{ s.nome }}?">Aprovar</button>
+      <button class="botao" name="acao" value="rejeitar" type="submit">Rejeitar</button>
+    </div>
+  </form>
+</article>
+{% else %}
+<section class="painel centro"><p>Não há cadastros pendentes de aprovação.</p></section>
+{% endfor %}
+
+<section class="painel secao">
+  <h2>Já avaliados</h2>
+  <table class="tabela">
+    <thead><tr><th>Empresa</th><th>Situação</th><th>Motivo</th></tr></thead>
+    <tbody>{% for d in decididos %}
+      <tr><td>{{ d.nome }}</td><td><span class="status {{ d.status|lower }}">{{ d.status|capitalize }}</span></td><td>{{ d.motivo_rejeicao or '' }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</section>
+{% endblock %}
