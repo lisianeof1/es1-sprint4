@@ -36,3 +36,6 @@ label{display:block;padding:.15rem 0}
 .aviso.ok{background:#d9f5e3;color:#14532d}.aviso.erro{background:#ffe0e0;color:#7f1d1d}
 .escolhas{list-style:none;padding:0;display:grid;gap:.6rem;justify-items:start}
 @media (max-width:760px){.grade{grid-template-columns:1fr}}
+/* login */
+.form-login{display:grid;gap:.25rem}
+.form-login input{padding:.6rem .8rem;border:1.5px solid var(--linha);border-radius:10px;font:inherit;margin-bottom:.75rem}
